@@ -1,0 +1,3 @@
+## 2025-05-14 - [Legacy Captive Portal Improvements]
+**Learning:** Legacy projects often use 'div' elements with 'onclick' for interactive items, which are not keyboard accessible. Converting these to 'button' elements or adding 'role="button"' and 'tabindex="0"' is essential for accessibility. In this specific project, the CSS is a pre-compiled Tailwind file with limited available utility classes, so I must verify the presence of a class before using it.
+**Action:** Always check the compiled 'style.css' for available Tailwind classes before applying them to HTML. Replace non-semantic interactive elements with proper buttons and add missing labels for screen readers.
