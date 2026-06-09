@@ -255,12 +255,13 @@
       <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
         <div class="md:w-1/2 mx-auto flex flex-col">
           <p class="text-center text-white font-4xl m-5" id="wifi_name"></p>
-          <input autofocus type="text" name="username"
-            class="h-14 px-5 rounded-md appearance-none focus:outline-none focus:shadow-outline w-3/4 mx-auto"
+          <label for="username" class="sr-only">Access Code</label>
+          <input autofocus id="username" type="text" name="username"
+            class="h-14 px-5 rounded-md appearance-none focus:outline-none focus:ring-2 focus:ring-white w-3/4 mx-auto"
             placeholder="Access Code" />
           <p class="text-white text-center"><small>Once you pay, enter M-PESA Transaction Number here</small></p>
           <button
-            class="bg-yellow-400 h-14 appearance-none focus:outline-none focus:shadow-outline rounded-md w-3/4 my-4 font-bold mx-auto"
+            class="bg-yellow-400 h-14 appearance-none focus:outline-none focus:ring-2 focus:ring-white rounded-md w-3/4 my-4 font-bold mx-auto"
             type="submit">
             Login
           </button>
@@ -276,12 +277,13 @@
       </div>
       <div class="md:w-2/3 mx-auto flex flex-col border-2 border-white mt-5 rounded">
         <p class="text-white text-center mt-4"><small>Tap Data above and enter phone number to pay</small></p>
-        <input autofocus type="text" id="phone" name="phone"
-          class="h-14 px-5 rounded-md appearance-none focus:outline-none focus:shadow-outline w-3/4 mx-auto"
+        <label for="phone" class="sr-only">Phone Number</label>
+        <input type="text" id="phone" name="phone"
+          class="h-14 px-5 rounded-md appearance-none focus:outline-none focus:ring-2 focus:ring-white w-3/4 mx-auto"
           placeholder="Enter Phone" />
         <input hidden type="text" id="amount">
         <button
-          class="bg-yellow-400 h-14 appearance-none focus:outline-none focus:shadow-outline rounded-md w-3/4 my-4 font-bold mx-auto"
+          class="bg-yellow-400 h-14 appearance-none focus:outline-none focus:ring-2 focus:ring-white rounded-md w-3/4 my-4 font-bold mx-auto"
           id="buy-form">
           Pay Now
         </button>
@@ -325,50 +327,37 @@
 
           quota.map((data_q) => {
             $("#price_quota").append(`
-                <div onclick="dvalue(${data_q.price})" class="bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
+                <button type="button" onclick="dvalue(${data_q.price})" aria-label="Select ${data_q.quota_limit} for ${data_q.price}/-" class="package-btn bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-white">
                   <h1 class="text-4xl font-bold">${data_q.price}/-</h1>
                   <p class="font-bold px-0 leading-3">
                     <small>${data_q.quota_limit}</small>
                   </p>
                   <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                </div>
+                </button>
               `)
           })
-          // Options More Data
-          // copy paste and change this data_q to product_category_2 if data, or if unlimited, use the time_limit
-          // quota.map((product_category_2) => {
-          //   $("#price_quota").append(`
-          //       <div onclick="dvalue(${data_q.price})" class="bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-          //         <h1 class="text-4xl font-bold">${data_q.price}/-</h1>
-          //         <p class="font-bold px-0 leading-3">
-          //           <small>${data_q.quota_limit}</small>
-          //         </p>
-          //         <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-          //       </div>
-          //     `)
-          // })
 
           limit.map((limit_data) => {
             $("#time_limit").append(`
-                  <div onclick="dvalue(${limit_data.price})" class="bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
+                  <button type="button" onclick="dvalue(${limit_data.price})" aria-label="Select ${limit_data.duration_limit} for ${limit_data.price}/-" class="package-btn bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-white">
                     <h1 class="text-4xl font-bold">${limit_data.price}/-</h1>
                     <p class="font-bold px-0 leading-3">
-                      <small>${limit_data.quota_limit}</small>
+                      <small>${limit_data.duration_limit}</small>
                     </p>
                     <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                  </div>
+                  </button>
               `)
           })
-          // Option More Unlimited
-          limit.map((product_category_2) => {
+
+          product_category_2 && product_category_2.map((pc2_data) => {
             $("#product_category_2").append(`
-                  <div onclick="dvalue(${limit_data.price})" class="bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-                    <h1 class="text-4xl font-bold">${limit_data.price}/-</h1>
+                  <button type="button" onclick="dvalue(${pc2_data.price})" aria-label="Select ${pc2_data.duration_limit || pc2_data.quota_limit} for ${pc2_data.price}/-" class="package-btn bg-${pc2_data.color}-600 ring ring-${pc2_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-white">
+                    <h1 class="text-4xl font-bold">${pc2_data.price}/-</h1>
                     <p class="font-bold px-0 leading-3">
-                      <small>${limit_data.quota_limit}</small>
+                      <small>${pc2_data.duration_limit || pc2_data.quota_limit}</small>
                     </p>
                     <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                  </div>
+                  </button>
               `)
           })
         }
@@ -454,6 +443,11 @@
       const amount = value
       window.document.getElementById('amount').value = value
     }
+
+    $(document).on('click', '.package-btn', function() {
+      $('.package-btn').removeClass('ring-white ring-4').addClass('ring-offset-2');
+      $(this).removeClass('ring-offset-2').addClass('ring-white ring-4');
+    });
 
   </script>
 

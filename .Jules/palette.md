@@ -1,0 +1,3 @@
+## 2025-05-14 - [Captive Portal Accessibility & Micro-UX]
+**Learning:** Hotspot captive portals often use non-semantic `div` for interactive elements (like data packages). Converting these to `<button type="button">` with `aria-label` significantly improves accessibility and keyboard navigation without breaking the portal's logic. Adding clear visual feedback (like a high-contrast ring) on selection is critical in these minimal environments.
+**Action:** Always check for non-semantic interactive elements in captive portal templates and ensure they have proper focus and active states. Use `sr-only` labels for inputs that rely on placeholders.
