@@ -1,0 +1,3 @@
+## 2025-05-14 - Semantic Buttons for Package Selection
+**Learning:** In simple captive portals, users often click on elements that look like buttons but are actually `div`s. Converting these to semantic `<button>` elements with `type="button"` instantly improves keyboard accessibility and focus management. Adding a visual selection state (e.g., Tailwind `ring-` classes) triggered by both `onclick` and `onfocus` provides immediate, intuitive feedback across all input methods.
+**Action:** Always prefer `<button>` over `div` for interactive elements and pair visual states with both click and focus events.
