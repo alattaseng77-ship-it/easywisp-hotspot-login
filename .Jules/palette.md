@@ -1,0 +1,3 @@
+## 2026-06-16 - [Accessibility & ID Conflicts]
+**Learning:** Browsers expose HTML element IDs as global variables. Using the same name for a JavaScript variable (e.g., `product_category_2`) can lead to functional failures if the JS logic tries to treat it as an array (e.g., calling `.map()`) while it refers to the DOM element. Also, using `onfocus` for data selection is disruptive for keyboard users; stick to semantic buttons and `onclick`.
+**Action:** Always check for ID conflicts before naming variables in global or broad scopes. Use semantic buttons for selection to ensure accessibility without disruptive focus-driven side effects.
