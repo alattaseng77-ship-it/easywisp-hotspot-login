@@ -325,50 +325,37 @@
 
           quota.map((data_q) => {
             $("#price_quota").append(`
-                <div onclick="dvalue(${data_q.price})" class="bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-                  <h1 class="text-4xl font-bold">${data_q.price}/-</h1>
-                  <p class="font-bold px-0 leading-3">
+                <button type="button" onclick="dvalue(this, ${data_q.price})" aria-label="Select ${data_q.quota_limit} for ${data_q.price} shillings" class="package-card bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700 focus:outline-none focus:ring-white">
+                  <h1 class="text-4xl font-bold" aria-hidden="true">${data_q.price}/-</h1>
+                  <p class="font-bold px-0 leading-3" aria-hidden="true">
                     <small>${data_q.quota_limit}</small>
                   </p>
-                  <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                </div>
+                  <p class="text-xs py-0 leading-3" aria-hidden="true"><small>Max 2Mbps</small></p>
+                </button>
               `)
           })
-          // Options More Data
-          // copy paste and change this data_q to product_category_2 if data, or if unlimited, use the time_limit
-          // quota.map((product_category_2) => {
-          //   $("#price_quota").append(`
-          //       <div onclick="dvalue(${data_q.price})" class="bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-          //         <h1 class="text-4xl font-bold">${data_q.price}/-</h1>
-          //         <p class="font-bold px-0 leading-3">
-          //           <small>${data_q.quota_limit}</small>
-          //         </p>
-          //         <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-          //       </div>
-          //     `)
-          // })
 
           limit.map((limit_data) => {
             $("#time_limit").append(`
-                  <div onclick="dvalue(${limit_data.price})" class="bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-                    <h1 class="text-4xl font-bold">${limit_data.price}/-</h1>
-                    <p class="font-bold px-0 leading-3">
-                      <small>${limit_data.quota_limit}</small>
+                  <button type="button" onclick="dvalue(this, ${limit_data.price})" aria-label="Select ${limit_data.duration_limit} for ${limit_data.price} shillings" class="package-card bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700 focus:outline-none focus:ring-white">
+                    <h1 class="text-4xl font-bold" aria-hidden="true">${limit_data.price}/-</h1>
+                    <p class="font-bold px-0 leading-3" aria-hidden="true">
+                      <small>${limit_data.duration_limit}</small>
                     </p>
-                    <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                  </div>
+                    <p class="text-xs py-0 leading-3" aria-hidden="true"><small>Max 2Mbps</small></p>
+                  </button>
               `)
           })
-          // Option More Unlimited
-          limit.map((product_category_2) => {
+
+          product_category_2.map((item) => {
             $("#product_category_2").append(`
-                  <div onclick="dvalue(${limit_data.price})" class="bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-                    <h1 class="text-4xl font-bold">${limit_data.price}/-</h1>
-                    <p class="font-bold px-0 leading-3">
-                      <small>${limit_data.quota_limit}</small>
+                  <button type="button" onclick="dvalue(this, ${item.price})" aria-label="Select ${item.duration_limit || item.quota_limit} for ${item.price} shillings" class="package-card bg-${item.color}-600 ring ring-${item.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700 focus:outline-none focus:ring-white">
+                    <h1 class="text-4xl font-bold" aria-hidden="true">${item.price}/-</h1>
+                    <p class="font-bold px-0 leading-3" aria-hidden="true">
+                      <small>${item.duration_limit || item.quota_limit}</small>
                     </p>
-                    <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                  </div>
+                    <p class="text-xs py-0 leading-3" aria-hidden="true"><small>Max 2Mbps</small></p>
+                  </button>
               `)
           })
         }
@@ -450,9 +437,13 @@
       }
     };
 
-    function dvalue(value) {
+    function dvalue(el, value) {
       const amount = value
       window.document.getElementById('amount').value = value
+
+      // Visual feedback: Toggle ring on selected element
+      $('.package-card').removeClass('ring-white ring-4');
+      $(el).addClass('ring-white ring-4');
     }
 
   </script>
