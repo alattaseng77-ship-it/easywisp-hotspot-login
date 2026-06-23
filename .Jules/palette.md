@@ -1,0 +1,3 @@
+## 2026-06-23 - Improving Selection Accessibility and Visual Feedback
+**Learning:** Using non-semantic elements (like `div`) for interactive controls prevents keyboard navigation and doesn't provide standard accessibility roles. Relying solely on placeholders for input identification is an anti-pattern that hinders users with cognitive impairments or those using screen readers.
+**Action:** Always use semantic `<button type="button">` for selectable items and provide clear `<label>` elements (using `sr-only` if visual design requires them hidden) for all form inputs. Implement explicit visual states (like `ring` or `outline`) for selected items to provide clear feedback.
