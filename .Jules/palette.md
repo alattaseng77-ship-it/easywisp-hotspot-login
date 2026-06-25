@@ -1,0 +1,3 @@
+## 2026-06-25 - [Accessibility & Selection Feedback]
+**Learning:** In captive portal hotspot interfaces, users often struggle to know which data package they have selected. Moving from generic `div` to semantic `button` elements not only improves keyboard accessibility but also provides a natural target for visual selection states. Using Tailwind's `ring-white ring-4` provides a clear, high-contrast indicator of the current selection.
+**Action:** Use a unified rendering helper function for dynamic UI components to ensure consistent application of ARIA labels and selection states across different categories.
