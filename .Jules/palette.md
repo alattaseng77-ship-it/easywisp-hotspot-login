@@ -1,0 +1,3 @@
+## 2026-06-26 - Accessible Package Selection and Visual Feedback
+**Learning:** For interactive selection lists in this captive portal, using semantic <button> elements instead of <div> significantly improves keyboard accessibility (Tab/Enter support). Visual feedback for the selected item is best handled by toggling Tailwind 'ring-white' and 'ring-4' classes via a unified jQuery handler to ensure consistent state management across different plan categories.
+**Action:** Always use the 'renderPackage' helper function for dynamic plan rendering and 'dvalue(el, value)' for handling both data updates and visual selection states.
