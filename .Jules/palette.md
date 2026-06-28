@@ -1,0 +1,3 @@
+## 2026-06-28 - Unified Package Selection & Accessibility
+**Learning:** This application dynamically renders data packages from JSON. Using semantic `<button type="button">` elements with explicit `aria-label` and `aria-hidden` attributes significantly improves accessibility over generic `div` containers. Additionally, a unified `renderPackage` helper function prevents rendering bugs and inconsistent styling across different product categories.
+**Action:** Always use semantic buttons for selection items and centralize rendering logic to ensure consistent accessibility and visual feedback (like the `ring-white` selection indicator).
