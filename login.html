@@ -255,7 +255,8 @@
       <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
         <div class="md:w-1/2 mx-auto flex flex-col">
           <p class="text-center text-white font-4xl m-5" id="wifi_name"></p>
-          <input autofocus type="text" name="username"
+          <label for="username" class="sr-only">Access Code</label>
+          <input id="username" autofocus type="text" name="username"
             class="h-14 px-5 rounded-md appearance-none focus:outline-none focus:shadow-outline w-3/4 mx-auto"
             placeholder="Access Code" />
           <p class="text-white text-center"><small>Once you pay, enter M-PESA Transaction Number here</small></p>
@@ -276,7 +277,8 @@
       </div>
       <div class="md:w-2/3 mx-auto flex flex-col border-2 border-white mt-5 rounded">
         <p class="text-white text-center mt-4"><small>Tap Data above and enter phone number to pay</small></p>
-        <input autofocus type="text" id="phone" name="phone"
+        <label for="phone" class="sr-only">Enter Phone Number</label>
+        <input type="text" id="phone" name="phone"
           class="h-14 px-5 rounded-md appearance-none focus:outline-none focus:shadow-outline w-3/4 mx-auto"
           placeholder="Enter Phone" />
         <input hidden type="text" id="amount">
@@ -323,54 +325,25 @@
           $("#paytype").text(pybillType)
           $("#paybill").text(Paybill)
 
-          quota.map((data_q) => {
-            $("#price_quota").append(`
-                <div onclick="dvalue(${data_q.price})" class="bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-                  <h1 class="text-4xl font-bold">${data_q.price}/-</h1>
-                  <p class="font-bold px-0 leading-3">
-                    <small>${data_q.quota_limit}</small>
+          function renderPackage(item, target) {
+            const displayLimit = item.quota_limit || item.duration_limit;
+            $(target).append(`
+                <button type="button"
+                  onclick="dvalue(this, ${item.price})"
+                  aria-label="Select ${displayLimit} for ${item.price} shillings"
+                  class="package-card bg-${item.color}-600 ring ring-${item.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-white">
+                  <h1 class="text-2xl font-bold" aria-hidden="true">${item.price}/-</h1>
+                  <p class="font-bold px-0 leading-3" aria-hidden="true">
+                    <small>${displayLimit}</small>
                   </p>
-                  <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                </div>
-              `)
-          })
-          // Options More Data
-          // copy paste and change this data_q to product_category_2 if data, or if unlimited, use the time_limit
-          // quota.map((product_category_2) => {
-          //   $("#price_quota").append(`
-          //       <div onclick="dvalue(${data_q.price})" class="bg-${data_q.color}-600 ring ring-${data_q.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-          //         <h1 class="text-4xl font-bold">${data_q.price}/-</h1>
-          //         <p class="font-bold px-0 leading-3">
-          //           <small>${data_q.quota_limit}</small>
-          //         </p>
-          //         <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-          //       </div>
-          //     `)
-          // })
+                  <p class="text-xs py-0 leading-3" aria-hidden="true"><small>Max 2Mbps</small></p>
+                </button>
+            `);
+          }
 
-          limit.map((limit_data) => {
-            $("#time_limit").append(`
-                  <div onclick="dvalue(${limit_data.price})" class="bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-                    <h1 class="text-4xl font-bold">${limit_data.price}/-</h1>
-                    <p class="font-bold px-0 leading-3">
-                      <small>${limit_data.quota_limit}</small>
-                    </p>
-                    <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                  </div>
-              `)
-          })
-          // Option More Unlimited
-          limit.map((product_category_2) => {
-            $("#product_category_2").append(`
-                  <div onclick="dvalue(${limit_data.price})" class="bg-${limit_data.color}-600 ring ring-${limit_data.color}-600 ring-offset-2 border-2 px-1 py-1 h-28 w-28 shadow rounded-full text-white flex flex-col justify-center items-center hover:bg-gray-700">
-                    <h1 class="text-4xl font-bold">${limit_data.price}/-</h1>
-                    <p class="font-bold px-0 leading-3">
-                      <small>${limit_data.quota_limit}</small>
-                    </p>
-                    <p class="text-xs py-0 leading-3"><small>Max 2Mbps</small></p>
-                  </div>
-              `)
-          })
+          quota.forEach(item => renderPackage(item, "#price_quota"));
+          limit.forEach(item => renderPackage(item, "#time_limit"));
+          product_category_2.forEach(category2 => renderPackage(category2, "#product_category_2"));
         }
 
         // thats all, the UI will update with new values...
@@ -450,8 +423,9 @@
       }
     };
 
-    function dvalue(value) {
-      const amount = value
+    function dvalue(el, value) {
+      $(".package-card").removeClass("ring-white ring-4");
+      $(el).addClass("ring-white ring-4");
       window.document.getElementById('amount').value = value
     }
 
