@@ -1,0 +1,3 @@
+## 2025-05-14 - Semantic Selection and Visual Feedback
+**Learning:** In highly visual interfaces like this captive portal, users expect clear feedback when selecting options (e.g., data plans). Converting generic containers to semantic `<button>` elements improves accessibility, but must be paired with explicit visual state management (like toggling Tailwind `ring` classes) to ensure the experience remains intuitive for mouse users while becoming navigable for keyboard users.
+**Action:** Always use `<button type="button">` for selectable UI elements and implement a unified selection handler (like `dvalue(el, value)`) that manages both the data state and visual `ring-` classes.
