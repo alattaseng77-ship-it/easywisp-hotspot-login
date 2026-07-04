@@ -1,0 +1,3 @@
+## 2026-07-04 - Semantic Buttons and Unified Package Rendering
+**Learning:** Using semantic `<button>` elements instead of `<div>` for selectable items significantly improves accessibility and keyboard navigation. Consolidating dynamic UI generation into a `renderPackage` helper ensures consistency and fixes scope-related logic bugs (e.g., incorrect variable references in repeated map/forEach loops).
+**Action:** Always prefer semantic elements for interactive components. Implement a single rendering function for similar dynamic UI items to maintain ARIA labels, focus states, and visual selection logic across the application.
